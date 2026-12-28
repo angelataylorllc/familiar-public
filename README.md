@@ -81,3 +81,7 @@ Obsidian is a free markdown editor. Familiar does not need it. If you want to re
 4. Use Obsidian to read and edit the markdown notes. Check tasks off in the Familiar dashboard, so each finished task gets a `done=` time.
 
 No plugins are required for that.
+
+## Buy me a coffee
+
+If Familiar is useful, you can [buy me a coffee](https://paypal.me/djdessert).
