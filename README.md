@@ -2,9 +2,11 @@
 
 Familiar is a local project dashboard. Your work lives in markdown files on this computer. A small Python server shows today’s focus, and when you open the dashboard it can write a short brief with Claude.
 
+## Install
+
 There are two ways to start Familiar. Use one of them.
 
-## Wizard Install
+### Wizard Install
 
 This path does not use the terminal.
 
@@ -13,7 +15,7 @@ This path does not use the terminal.
 3. Double-click `start.command` on a Mac, `start.bat` on Windows, or `start.sh` on Linux.
 4. Leave that window open. Familiar should open in the browser. If the key or monthly cap is missing, the first-run setup will ask for them.
 
-## Manual Install
+### Manual Install
 
 This path uses the terminal.
 
