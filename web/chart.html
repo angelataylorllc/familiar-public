@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>chart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d9b78">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("familiar-theme");
+      var night = saved === "night" ||
+        (saved !== "day" && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (night) document.documentElement.dataset.theme = "night";
+    } catch (e) {}
+  </script>
+</head>
+<body class="chart-body">
+  <div id="top">
+    <p><a id="back" href="/">← project</a></p>
+    <div id="theme-wrap">
+      <button id="theme" type="button" aria-pressed="false" aria-describedby="theme-now">night</button>
+      <p id="theme-now">auto on</p>
+    </div>
+  </div>
+  <h1 id="title">chart</h1>
+  <div class="chart-controls">
+    <p class="chart-views">
+      <span class="chart-control-label">display:</span>
+      <button id="view-toggle" type="button">boxes</button>
+      <button id="hide-done" type="button" aria-pressed="false">hide DONE</button>
+      <button id="fold-all" type="button">collapse all</button>
+    </p>
+    <p id="chart-legend" class="chart-legend">
+      <span class="chart-control-label">index:</span>
+      <span class="chart-key done">done</span>
+      <span class="chart-key pickable">pickable</span>
+      <span class="chart-key blocked">blocked</span>
+      <span class="chart-key focus">today's focus</span>
+      <span class="chart-key gate">gate</span>
+      <span class="chart-key order">in order</span>
+    </p>
+  </div>
+  <div id="chart"><svg id="chart-arrows" aria-hidden="true"></svg></div>
+  <script src="/theme.js"></script>
+  <script src="/tasktext.js"></script>
+  <script src="/common.js"></script>
+  <script src="/chart.js"></script>
+</body>
+</html>

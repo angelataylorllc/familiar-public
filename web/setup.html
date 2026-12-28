@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>setup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d9b78">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("familiar-theme");
+      var night = saved === "night" ||
+        (saved !== "day" && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (night) document.documentElement.dataset.theme = "night";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="top">
+    <p><a href="/">← home</a></p>
+    <div id="theme-wrap">
+      <button id="theme" type="button" aria-pressed="false" aria-describedby="theme-now">night</button>
+      <p id="theme-now">auto on</p>
+    </div>
+  </div>
+  <section id="setup-page">
+    <h1>Setup</h1>
+    <div id="step-key" hidden>
+      <p>Familiar can write a short brief with Claude. That needs a Developer API key from Anthropic. A Claude.ai chat login is not enough.</p>
+      <p><a href="https://console.anthropic.com" target="_blank" rel="noreferrer">Create a key at console.anthropic.com</a>, then paste it here. Familiar keeps it on this computer.</p>
+      <form id="key-form">
+        <label for="api-key">API key</label>
+        <input id="api-key" name="api-key" type="password" autocomplete="off" spellcheck="false">
+        <button type="submit">save key</button>
+      </form>
+      <p id="key-message"></p>
+    </div>
+    <div id="step-cap" hidden>
+      <p>The monthly cap is the most Familiar may spend on Claude this month. $5 is enough for a typical month of briefs.</p>
+      <form id="cap-form">
+        <label for="monthly-cap">Monthly cap (USD)</label>
+        <input id="monthly-cap" name="monthly-cap" type="text" inputmode="decimal" autocomplete="off" placeholder="5" value="5">
+        <button type="submit">save cap</button>
+      </form>
+      <p id="cap-message"></p>
+    </div>
+    <div id="step-project" hidden>
+      <p>Name the project and pick the kind of work. Then make a prompt for your AI, or add the first task by hand.</p>
+      <form id="project-start">
+        <label for="project-title">Project name</label>
+        <input id="project-title" name="project-title" type="text" autocomplete="off">
+        <label for="project-domain">Kind of work</label>
+        <select id="project-domain" name="project-domain">
+          <option value="art">art</option>
+          <option value="voice">voice</option>
+          <option value="build">build</option>
+          <option value="shop">shop</option>
+          <option value="life">life</option>
+        </select>
+        <button id="make-prompt" type="button">make prompt for AI</button>
+        <button id="add-manually" type="button">add manually</button>
+      </form>
+      <p id="project-message"></p>
+      <div id="ai-path" hidden>
+        <p>Copy this prompt into your own AI chat, such as Claude or ChatGPT. Talk with it about the work until it writes the project list. Then paste that reply into the box below.</p>
+        <label for="setup-prompt">Prompt for your AI</label>
+        <textarea id="setup-prompt" readonly rows="12"></textarea>
+        <button id="copy-prompt" type="button">copy prompt</button>
+        <p id="copy-message"></p>
+        <label for="ai-reply">Paste the AI reply here</label>
+        <textarea id="ai-reply" rows="12"></textarea>
+        <button id="preview-reply" type="button">preview projects</button>
+        <div id="paste-preview" hidden></div>
+        <button id="save-reply" type="button" hidden>save projects</button>
+      </div>
+      <div id="manual-path" hidden>
+        <form id="project-form">
+          <label for="project-task">First small task</label>
+          <input id="project-task" name="project-task" type="text" autocomplete="off">
+          <button type="submit">save project</button>
+        </form>
+      </div>
+      <p><button id="skip-project" type="button">skip for now</button></p>
+    </div>
+    <div id="step-done" hidden>
+      <p>You're set. Open Familiar to see today's focus and the brief.</p>
+      <p><a href="/">Open Familiar</a></p>
+    </div>
+  </section>
+  <script src="/theme.js"></script>
+  <script src="/tasktext.js"></script>
+  <script src="/common.js"></script>
+  <script src="/setup.js"></script>
+</body>
+</html>

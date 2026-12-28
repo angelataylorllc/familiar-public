@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>familiar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d9b78">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/familiar-icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("familiar-theme");
+      var night = saved === "night" ||
+        (saved !== "day" && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (night) document.documentElement.dataset.theme = "night";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="top">
+    <p><a href="/">← home</a></p>
+    <div id="theme-wrap">
+      <button id="theme" type="button" aria-pressed="false" aria-describedby="theme-now">night</button>
+      <p id="theme-now">auto on</p>
+    </div>
+  </div>
+  <h1 id="title"></h1>
+  <p id="overall"></p>
+  <div id="projects"></div>
+  <script src="/theme.js"></script>
+  <script src="/tasktext.js"></script>
+  <script src="/common.js"></script>
+  <script src="/type.js"></script>
+</body>
+</html>

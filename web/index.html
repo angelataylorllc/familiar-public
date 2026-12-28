@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>familiar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d9b78">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/familiar-icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("familiar-theme");
+      var night = saved === "night" ||
+        (saved !== "day" && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (night) document.documentElement.dataset.theme = "night";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <p id="banner" hidden></p>
+  <div id="top">
+    <div>
+      <p id="greeting"></p>
+      <p id="date"></p>
+      <p id="quote"></p>
+    </div>
+    <div id="theme-wrap">
+      <div id="top-actions">
+        <a id="settings-btn" href="/settings" aria-label="settings">⚙</a>
+        <button id="theme" type="button" aria-pressed="false" aria-describedby="theme-now">night</button>
+      </div>
+      <p id="theme-now">auto on</p>
+      <a id="new-project" href="/setup">+ new project</a>
+    </div>
+  </div>
+  <div id="time-row">
+    <div id="bars"></div>
+    <section id="focus"></section>
+    <div id="moon"></div>
+  </div>
+  <p id="nextup"></p>
+  <p id="lineup-link"><span aria-hidden="true">~*~</span> <a href="/lineup">lineup</a> <span aria-hidden="true">~*~</span></p>
+  <p id="bar"></p>
+  <p id="reflection"></p>
+  <section id="brief"></section>
+  <section id="domains"></section>
+  <script src="/theme.js"></script>
+  <script src="/tasktext.js"></script>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

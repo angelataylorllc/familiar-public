@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d9b78">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("familiar-theme");
+      var night = saved === "night" ||
+        (saved !== "day" && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (night) document.documentElement.dataset.theme = "night";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="top">
+    <p><a href="/">← home</a></p>
+    <div id="theme-wrap">
+      <button id="theme" type="button" aria-pressed="false" aria-describedby="theme-now">night</button>
+      <p id="theme-now">auto on</p>
+    </div>
+  </div>
+  <section id="settings-page">
+    <h1>Settings</h1>
+    <p id="key-status"></p>
+    <p id="cap-status"></p>
+    <p>The brief uses a Claude Developer API key. A Claude.ai login is not enough. Create a key at console.anthropic.com, then paste it here. Familiar stores it in a local <code>.env</code> file.</p>
+    <form id="key-form">
+      <label for="api-key">API key</label>
+      <input id="api-key" name="api-key" type="password" autocomplete="off" spellcheck="false">
+      <button type="submit">save key</button>
+    </form>
+    <p id="key-message"></p>
+    <p>The monthly cap is a dollar limit for Claude calls this month. Familiar will not call Claude if the cap is missing or already reached. A typical month of Familiar briefs fits under $5.</p>
+    <form id="cap-form">
+      <label for="monthly-cap">Monthly cap (USD)</label>
+      <input id="monthly-cap" name="monthly-cap" type="text" inputmode="decimal" autocomplete="off" placeholder="5">
+      <button type="submit">save cap</button>
+    </form>
+    <p id="cap-message"></p>
+  </section>
+  <script src="/theme.js"></script>
+  <script src="/tasktext.js"></script>
+  <script src="/common.js"></script>
+  <script src="/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.env
+.run-state
+.spend.json
+.spend.json.tmp
+__pycache__/
+*.pyc
+.venv/
+.obsidian/
+days/
+agent-output/
