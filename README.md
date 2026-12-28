@@ -2,22 +2,22 @@
 
 Familiar is a local project dashboard. Your work lives in markdown files on this computer. A small Python server shows today’s focus, and when you open the dashboard it can write a short brief with Claude.
 
-The setup wizard is the easy path. This README is for people who want to start it themselves.
+There are two ways to start Familiar. Use one of them.
 
-## Open it without the terminal
+## Wizard Install
+
+This path does not use the terminal.
 
 1. Install Python 3 from [python.org/downloads](https://www.python.org/downloads/) if it is not already on this computer.
 2. Download this project as a ZIP from GitHub and unzip it.
 3. Double-click `start.command` on a Mac, `start.bat` on Windows, or `start.sh` on Linux.
-4. Leave that window open. Familiar should open in the browser. If the key or monthly cap is missing, the setup wizard will ask for them.
+4. Leave that window open. Familiar should open in the browser. If the key or monthly cap is missing, the first-run setup will ask for them.
 
-## What you need
+## Manual Install
 
-- Python 3
-- A Claude Developer API key from [console.anthropic.com](https://console.anthropic.com). A Claude.ai login is not enough.
-- Git, only if you clone the repo instead of downloading the ZIP
+This path uses the terminal.
 
-## Start it
+You need Python 3, and Git if you clone the repo. A Claude Developer API key from [console.anthropic.com](https://console.anthropic.com) is required for the brief. A Claude.ai login is not enough.
 
 ```bash
 git clone https://github.com/angelataylorllc/familiar-public.git
@@ -30,9 +30,9 @@ Then open [http://127.0.0.1:8765](http://127.0.0.1:8765).
 
 The sample projects are sketchbook, songwriting, post bank, and learn piano. You can try the dashboard with those before you add your own work.
 
-## Setup wizard
+## First-run setup
 
-On first open, Familiar asks for:
+After either install, Familiar asks for:
 
 1. The Developer API key
 2. A monthly cap. `$5` is enough for a typical month of briefs.
@@ -49,7 +49,7 @@ Familiar stores the key and the cap in a local `.env` file. That file stays on t
 
 ## Add or delete a project
 
-On the home page, **+ NEW PROJECT** opens the same project step as the wizard.
+On the home page, **+ NEW PROJECT** opens the same project step as first-run setup.
 
 To remove a project, open its page, click **delete project**, then **yes, delete**. That deletes the project folder, including extra pages and session notes.
 
