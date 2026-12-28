@@ -4,7 +4,7 @@ current_phase: learn-craft
 
 # Portfolio strategy
 
-The agent reads this first and weights daily focus toward the current phase.
+Familiar reads this first and weights daily focus toward the current phase.
 Advance the phase by hand when the craft practice is ready to share.
 
 ## Phases (in order)
